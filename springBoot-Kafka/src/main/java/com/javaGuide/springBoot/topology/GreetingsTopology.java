@@ -8,6 +8,11 @@ import org.apache.kafka.streams.kstream.Printed;
 import org.apache.kafka.streams.kstream.Produced;
 import org.apache.kafka.streams.Topology ;
 
+import java.lang.reflect.Array;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
 public class GreetingsTopology {
 
 
@@ -15,15 +20,36 @@ public class GreetingsTopology {
 
     public static String GREETINGS_UPPERCASE = "greetings_uppercase";
 
+    public static String GREETINGS_SPANISH = "greetings_spanish";
+
     public static Topology buildTopology(){
 
         StreamsBuilder streamsBuilder = new StreamsBuilder();
         var greetingsStream = streamsBuilder.stream(GREETINGS , Consumed.with(Serdes.String(),Serdes.String())) ;
-        greetingsStream.print(Printed.<String, String>toSysOut().withLabel("greetingsStream"));
-        var modifiedStream =  greetingsStream
+        var greetingsSpanishStream = streamsBuilder.stream(GREETINGS_SPANISH , Consumed.with(Serdes.String(),Serdes.String())) ;
+
+        var mergedTopics  = greetingsStream.merge(greetingsSpanishStream) ;
+        greetingsStream.print(Printed.<String, String>toSysOut().withLabel("mergedTopics"));
+        var modifiedStream =  mergedTopics
                 //.filter((key , value ) ->value.length()>5)
                 //.mapValues((readOnlyKey, value) -> value.toUpperCase());
-                .map((key,value) -> KeyValue.pair(key.toUpperCase(),value.toUpperCase()) ) ;
+               // .map((key,value) -> KeyValue.pair(key.toUpperCase(),value.toUpperCase()) )
+                .flatMap((key, value) -> {
+                    var newValues  = Arrays.asList(value.split(""));
+                    return newValues
+                            .stream()
+                            .map(val -> KeyValue.pair(key, val.toUpperCase()))
+                            .collect(Collectors.toList());
+
+              // .flatMapValues((key, value) -> {
+              //          var newValues : List<String> = Arrays.asList(value.split(""));
+               //         return newValues
+                //                .stream()
+                //                .map(String::toUpperCase)
+                //                .collect(Collectors.toList());
+                 //   })
+
+                });
         modifiedStream.print(Printed.<String, String>toSysOut().withLabel("modifiedStream"));
 
         modifiedStream.to(GREETINGS_UPPERCASE, Produced.with(Serdes.String(),Serdes.String())) ;

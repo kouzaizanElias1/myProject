@@ -12,6 +12,8 @@ import java.util.List;
 import java.util.Properties;
 import java.util.stream.Collectors;
 
+import static com.javaGuide.springBoot.topology.GreetingsTopology.GREETINGS_SPANISH;
+
 public class GreetingsStreamApp {
 
     public static void main(String[] args) {
@@ -21,7 +23,7 @@ public class GreetingsStreamApp {
         properties.put(StreamsConfig.BOOTSTRAP_SERVERS_CONFIG, "localhost:9092");
         properties.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "latest");
 
-        createTopics(properties,List.of(GreetingsTopology.GREETINGS , GreetingsTopology.GREETINGS_UPPERCASE));
+        createTopics(properties,List.of(GREETINGS_SPANISH , GreetingsTopology.GREETINGS , GreetingsTopology.GREETINGS_UPPERCASE));
         var greeetingsTopology = GreetingsTopology.buildTopology();
 
         var kafkaStreams = new KafkaStreams(greeetingsTopology, properties);
