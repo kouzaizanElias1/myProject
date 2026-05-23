@@ -4,13 +4,12 @@ import org.apache.kafka.common.serialization.Serdes;
 import org.apache.kafka.streams.KeyValue;
 import org.apache.kafka.streams.StreamsBuilder;
 import org.apache.kafka.streams.kstream.Consumed;
+import org.apache.kafka.streams.kstream.KStream;
 import org.apache.kafka.streams.kstream.Printed;
 import org.apache.kafka.streams.kstream.Produced;
 import org.apache.kafka.streams.Topology ;
 
-import java.lang.reflect.Array;
 import java.util.Arrays;
-import java.util.List;
 import java.util.stream.Collectors;
 
 public class GreetingsTopology {
@@ -25,7 +24,12 @@ public class GreetingsTopology {
     public static Topology buildTopology(){
 
         StreamsBuilder streamsBuilder = new StreamsBuilder();
-        var greetingsStream = streamsBuilder.stream(GREETINGS , Consumed.with(Serdes.String(),Serdes.String())) ;
+
+
+        //var greetingsStream = streamsBuilder.stream(GREETINGS , Consumed.with(Serdes.String(),Serdes.String())) ;
+        KStream < String , String > greetingsStream  = streamsBuilder
+                                                                     .stream (GREETINGS);
+
         var greetingsSpanishStream = streamsBuilder.stream(GREETINGS_SPANISH , Consumed.with(Serdes.String(),Serdes.String())) ;
 
         var mergedTopics  = greetingsStream.merge(greetingsSpanishStream) ;
@@ -33,7 +37,7 @@ public class GreetingsTopology {
         var modifiedStream =  mergedTopics
                 //.filter((key , value ) ->value.length()>5)
                 //.mapValues((readOnlyKey, value) -> value.toUpperCase());
-               // .map((key,value) -> KeyValue.pair(key.toUpperCase(),value.toUpperCase()) )
+                // .map((key,value) -> KeyValue.pair(key.toUpperCase(),value.toUpperCase()) )
                 .flatMap((key, value) -> {
                     var newValues  = Arrays.asList(value.split(""));
                     return newValues
@@ -41,13 +45,13 @@ public class GreetingsTopology {
                             .map(val -> KeyValue.pair(key, val.toUpperCase()))
                             .collect(Collectors.toList());
 
-              // .flatMapValues((key, value) -> {
-              //          var newValues : List<String> = Arrays.asList(value.split(""));
-               //         return newValues
-                //                .stream()
-                //                .map(String::toUpperCase)
-                //                .collect(Collectors.toList());
-                 //   })
+                    // .flatMapValues((key, value) -> {
+                    //          var newValues : List<String> = Arrays.asList(value.split(""));
+                    //         return newValues
+                    //                .stream()
+                    //                .map(String::toUpperCase)
+                    //                .collect(Collectors.toList());
+                    //   })
 
                 });
         modifiedStream.print(Printed.<String, String>toSysOut().withLabel("modifiedStream"));
