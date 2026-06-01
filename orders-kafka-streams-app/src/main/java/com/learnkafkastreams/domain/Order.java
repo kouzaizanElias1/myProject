@@ -7,7 +7,7 @@ import java.util.List;
 public record Order(Integer orderId,
                     String locationId,
                     BigDecimal finalAmount,
-                    OrderTYpe orderType,
+                    OrderType orderType,
                     List<OrderLineItem> orderLineItems,
                     LocalDateTime orderedDateTime) {
 }
