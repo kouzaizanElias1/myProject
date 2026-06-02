@@ -7,12 +7,14 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="springBoot-Kafka" />
+        <module name="springBoot-Kafka (1)" />
       </profile>
     </annotationProcessing>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="springBoot-Kafka" options="-parameters" />
+      <module name="springBoot-Kafka (1)" options="-parameters" />
     </option>
   </component>
 </project>
