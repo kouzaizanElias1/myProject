@@ -6,6 +6,7 @@
       <list>
         <option value="$PROJECT_DIR$/springBoot-Kafka/pom.xml" />
         <option value="$PROJECT_DIR$/orders-kafka-streams-app/pom.xml" />
+        <option value="$PROJECT_DIR$/advanced-streams/pom.xml" />
       </list>
     </option>
   </component>

@@ -1,4 +1,5 @@
 package com.javaGuide.springBoot.launcher;
+import com.javaGuide.springBoot.exceptionhandler.StreamsDeserializationExceptionHandler;
 import com.javaGuide.springBoot.topology.GreetingsTopology;
 import org.apache.kafka.clients.admin.AdminClient;
 import org.apache.kafka.clients.admin.NewTopic;
@@ -6,6 +7,7 @@ import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.Serdes;
 import org.apache.kafka.streams.KafkaStreams;
 import org.apache.kafka.streams.StreamsConfig;
+import org.apache.kafka.streams.errors.LogAndContinueExceptionHandler;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -25,8 +27,14 @@ public class GreetingsStreamApp {
         properties.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "latest");
         properties.put(StreamsConfig.DEFAULT_KEY_SERDE_CLASS_CONFIG, Serdes.StringSerde.class);
         properties.put(StreamsConfig.DEFAULT_VALUE_SERDE_CLASS_CONFIG, Serdes.StringSerde.class);
+        properties.put(StreamsConfig.NUM_STREAM_THREADS_CONFIG, 2);
+        properties.put(StreamsConfig.DEFAULT_DESERIALIZATION_EXCEPTION_HANDLER_CLASS_CONFIG,
+         //       LogAndContinueExceptionHandler.class
+                StreamsDeserializationExceptionHandler.class
+        ) ;
 
         createTopics(properties,List.of(GREETINGS_SPANISH , GreetingsTopology.GREETINGS , GreetingsTopology.GREETINGS_UPPERCASE));
+
         var greeetingsTopology = GreetingsTopology.buildTopology();
 
         var kafkaStreams = new KafkaStreams(greeetingsTopology, properties);
