@@ -5,36 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a5a77282-2105-4fbc-b198-f124e13f17c1" name="Changes" comment="finish module 7">
-      <change afterPath="$PROJECT_DIR$/.github/workflows/ci-cd.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/advanced-streams/pom.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/advanced-streams/src/main/java/com/learnkafkastreams/domain/Alphabet.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/advanced-streams/src/main/java/com/learnkafkastreams/domain/AlphabetWordAggregate.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/advanced-streams/src/main/java/com/learnkafkastreams/launcher/AggregatingStreamPlayGroundApp.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/advanced-streams/src/main/java/com/learnkafkastreams/launcher/JoiningStreamPlayGroundApp.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/advanced-streams/src/main/java/com/learnkafkastreams/launcher/WindowsStreamPlaygroundApp.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/advanced-streams/src/main/java/com/learnkafkastreams/producer/AggregateProducer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/advanced-streams/src/main/java/com/learnkafkastreams/producer/JoinsMockDataProducer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/advanced-streams/src/main/java/com/learnkafkastreams/producer/ProducerUtil.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/advanced-streams/src/main/java/com/learnkafkastreams/producer/WindowsMockDataProduer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/advanced-streams/src/main/java/com/learnkafkastreams/serdes/JsonDeserializer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/advanced-streams/src/main/java/com/learnkafkastreams/serdes/JsonSerializer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/advanced-streams/src/main/java/com/learnkafkastreams/serdes/SerdesFactory.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/advanced-streams/src/main/java/com/learnkafkastreams/topology/ExploreAggregateOperatorsTopology.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/advanced-streams/src/main/java/com/learnkafkastreams/topology/ExploreJoinsOperatorsTopology.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/advanced-streams/src/main/java/com/learnkafkastreams/topology/ExploreWindowTopology.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/advanced-streams/src/main/resources/logback.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/springBoot-Kafka/src/main/java/com/javaGuide/springBoot/exceptionhandler/StreamsDeserializationExceptionHandler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/springBoot-Kafka/src/main/java/com/javaGuide/springBoot/launcher/KTableStreamApp.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/springBoot-Kafka/src/main/java/com/javaGuide/springBoot/producer/ProducerUtil.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/springBoot-Kafka/src/main/java/com/javaGuide/springBoot/producer/WordsProducer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/springBoot-Kafka/src/main/java/com/javaGuide/springBoot/topology/ExploreKTableTopology.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/orders-kafka-streams-app/src/main/java/com/learnkafkastreams/domain/TotalRevenue.java" beforeDir="false" afterPath="$PROJECT_DIR$/orders-kafka-streams-app/src/main/java/com/learnkafkastreams/domain/TotalRevenue.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/orders-kafka-streams-app/src/main/java/com/learnkafkastreams/topology/OrdersTopology.java" beforeDir="false" afterPath="$PROJECT_DIR$/orders-kafka-streams-app/src/main/java/com/learnkafkastreams/topology/OrdersTopology.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/springBoot-Kafka/src/main/java/com/javaGuide/springBoot/launcher/GreetingsStreamApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/springBoot-Kafka/src/main/java/com/javaGuide/springBoot/launcher/GreetingsStreamApp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -110,6 +82,9 @@
     <key name="CopyFile.RECENT_KEYS">
       <recent name="D:\mavenProjects\modern-java-app\advanced-streams" />
       <recent name="D:\mavenProjects\modern-java-app\orders-kafka-streams-app" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\mavenProjects\modern-java-app" />
     </key>
   </component>
   <component name="RunManager" selected="Application.OrdersKafkaStreamApp">
