@@ -1,5 +1,7 @@
 package com.javaGuide.springBoot.topology;
 
+import com.javaGuide.springBoot.domain.Greeting;
+import com.javaGuide.springBoot.serdes.SerdesFactory;
 import org.apache.kafka.common.serialization.Serdes;
 import org.apache.kafka.streams.KeyValue;
 import org.apache.kafka.streams.StreamsBuilder;
@@ -27,8 +29,7 @@ public class GreetingsTopology {
 
 
         //var greetingsStream = streamsBuilder.stream(GREETINGS , Consumed.with(Serdes.String(),Serdes.String())) ;
-        KStream < String , String > greetingsStream  = streamsBuilder
-                                                                     .stream (GREETINGS);
+        KStream < String , String > greetingsStream  = streamsBuilder.stream (GREETINGS);
 
         var greetingsSpanishStream = streamsBuilder.stream(GREETINGS_SPANISH , Consumed.with(Serdes.String(),Serdes.String())) ;
 
@@ -59,5 +60,17 @@ public class GreetingsTopology {
         modifiedStream.to(GREETINGS_UPPERCASE, Produced.with(Serdes.String(),Serdes.String())) ;
 
         return streamsBuilder.build();
+    }
+
+
+    private static KStream<String, Greeting> getCustomGreetingKStream(StreamsBuilder streamsBuilder) {
+        var greetingsStream = streamsBuilder
+                .stream(GREETINGS, Consumed.with(Serdes.String(), SerdesFactory.greetingSerdesUsingGenerics()));
+
+        var greetingsSpanishStream = streamsBuilder
+                .stream(GREETINGS_SPANISH, Consumed.with(Serdes.String(), SerdesFactory.greetingSerdesUsingGenerics()));
+
+        var mergedStream = greetingsStream.merge(greetingsSpanishStream);
+        return mergedStream;
     }
 }
